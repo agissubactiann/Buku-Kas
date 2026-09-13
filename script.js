@@ -152,7 +152,7 @@ function openNameForm(isRename) {
   document.getElementById("nameModalTitle").textContent = isRename ? "Ubah nama" : "Selamat datang";
   document.getElementById("nameModalDesc").textContent = isRename
     ? "Hayoo... Mau Ganti Nama Lagi Yahh...?"
-    : "Siapa nama pemilik buku kas ini? Sekalian catat saldo yang sudah kamu punya sekarang (JIKA PUNYA UANG Aihihihi....) biar Saldo Total langsung akurat (boleh dilewati).";
+    : "Siapa nama pemilik buku kas ini? Sekalian catat saldo yang sudah kamu punya sekarang biar Saldo Total langsung akurat (boleh dilewati).";
   document.getElementById("nameCloseBtn").style.display = isRename ? "block" : "none";
   const showBalanceField = !isRename && !balanceSet;
   document.getElementById("startBalanceFieldWrap").style.display = showBalanceField ? "block" : "none";
