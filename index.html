@@ -2,9 +2,9 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#FBF8F1" />
+    <meta name="theme-color" content="#f6f5f0" />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" href="icon-192.png" />
@@ -14,7 +14,7 @@
     <meta name="apple-mobile-web-app-title" content="Buku Kas" />
     <title>Buku Kas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -43,7 +43,7 @@
         </button>
       </header>
 
-      <section class="hero">
+      <section class="hero" id="heroCard">
         <div class="hero-row">
           <div>
             <div class="hero-label-row">
@@ -83,26 +83,16 @@
         </div>
       </section>
 
-      <div class="toolbar">
-        <div class="tabs">
-          <button class="tab-btn active" id="tabHarian" onclick="setTab('harian')">Harian</button>
-          <button class="tab-btn" id="tabMingguan" onclick="setTab('mingguan')">Mingguan</button>
-          <button class="tab-btn" id="tabBulanan" onclick="setTab('bulanan')">Bulanan</button>
-          <button class="tab-btn" id="tabHistory" onclick="setTab('history')">History</button>
-          <button class="tab-btn" id="tabLainnya" onclick="setTab('lainnya')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 5px; vertical-align: -2px">
-              <rect x="3" y="3" width="8" height="8" rx="1.5" />
-              <rect x="13" y="3" width="8" height="8" rx="1.5" />
-              <rect x="3" y="13" width="8" height="8" rx="1.5" />
-              <rect x="13" y="13" width="8" height="8" rx="1.5" /></svg
-            >Lainnya
-          </button>
-        </div>
-        <button class="btn-gold" id="addTxBtn" onclick="openAddForm()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" /></svg>
-          Catat transaksi
-        </button>
+      <div class="seg" id="logTabs">
+        <button class="seg-btn active" id="tabHarian" onclick="setTab('harian')">Harian</button>
+        <button class="seg-btn" id="tabMingguan" onclick="setTab('mingguan')">Mingguan</button>
+        <button class="seg-btn" id="tabBulanan" onclick="setTab('bulanan')">Bulanan</button>
       </div>
+
+      <button class="btn-gold" id="addTxBtn" onclick="openAddForm()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" /></svg>
+        Catat
+      </button>
 
       <!-- PANEL: HARIAN / MINGGUAN / BULANAN (struktur sama, sumber data beda) -->
       <section class="panel" id="panelHarian">
@@ -124,6 +114,32 @@
         <div id="catBulanan"></div>
         <div class="section-label">Catatan transaksi bulanan bulan ini</div>
         <div id="ledgerBulanan"></div>
+      </section>
+
+      <!-- PANEL: ANALISIS -->
+      <section class="panel" id="panelAnalisis" style="display: none">
+        <div class="period-nav">
+          <button class="btn-ghost" onclick="anPrev()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+          <div class="period-title">
+            <div class="lbl" id="anLabel"></div>
+            <button onclick="anToday()">kembali ke bulan ini</button>
+          </div>
+          <button class="btn-ghost" onclick="anNext()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+        </div>
+        <div class="seg" id="anTypeTabs">
+          <button class="seg-btn active" id="anTabExpense" onclick="setAnType('expense')">Pengeluaran</button>
+          <button class="seg-btn" id="anTabIncome" onclick="setAnType('income')">Pemasukan</button>
+        </div>
+        <div class="seg seg-sm" id="anGroupTabs">
+          <button class="seg-btn active" id="anGrpKategori" onclick="setAnGroup('kategori')">Kategori</button>
+          <button class="seg-btn" id="anGrpSumber" onclick="setAnGroup('sumber')">Sumber</button>
+        </div>
+        <div id="anChart"></div>
+        <div id="anList"></div>
       </section>
 
       <!-- PANEL: HISTORY -->
@@ -197,6 +213,16 @@
               </div>
               <div class="app-tile-label">Kalkulator</div>
             </button>
+            <button type="button" class="app-tile" onclick="showLainnyaView('tabungan')">
+              <div class="app-tile-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="6" rx="8" ry="3" />
+                  <path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6" />
+                  <path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+                </svg>
+              </div>
+              <div class="app-tile-label">Tabungan</div>
+            </button>
             <button type="button" class="app-tile" onclick="openComingSoonModal()">
               <div class="app-tile-icon">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -243,10 +269,149 @@
           <div class="calc-summary" id="calcSummary"></div>
           <button type="button" class="btn-gold" style="width: 100%; justify-content: center; margin-top: 16px" onclick="generateReceipt()">Generate Struk</button>
         </div>
+
+        <div id="lainnyaTabungan" style="display: none">
+          <!-- Daftar tabungan -->
+          <div id="tabunganList">
+            <button class="btn-ghost" style="margin-bottom: 18px" onclick="showLainnyaView('menu')">&larr; Kembali</button>
+            <div id="savTotalCard"></div>
+
+            <div class="sav-create">
+              <div class="section-label">Buat tabungan baru</div>
+              <form onsubmit="handleCreateSaving(event)">
+                <div class="field-row">
+                  <div class="field">
+                    <label>Menabung untuk apa?</label>
+                    <input type="text" id="savNameInput" placeholder="contoh: Beli rumah" maxlength="40" autocomplete="off" />
+                  </div>
+                  <div class="field">
+                    <label>Target (Rp) &mdash; opsional</label>
+                    <input type="number" min="0" id="savTargetInput" placeholder="500000000" />
+                  </div>
+                </div>
+                <div class="form-error" id="savCreateError"></div>
+                <button type="submit" class="btn-gold">Buat tabungan</button>
+              </form>
+            </div>
+
+            <div class="section-label" style="margin-top: 26px">Tabungan kamu</div>
+            <div id="savList"></div>
+          </div>
+
+          <!-- Detail satu tabungan -->
+          <div id="tabunganDetail" style="display: none">
+            <button class="btn-ghost" style="margin-bottom: 18px" onclick="closeSavingGoal()">&larr; Daftar tabungan</button>
+            <div id="savSummary"></div>
+
+            <div class="sav-create" style="margin-top: 16px">
+              <div class="section-label">Tabung sekarang</div>
+              <form onsubmit="handleDepositSubmit(event)">
+                <div class="field-row">
+                  <div class="field">
+                    <label>Nominal (Rp)</label>
+                    <input type="number" min="0" id="savDepositAmount" placeholder="100000" />
+                  </div>
+                  <div class="field">
+                    <label>Tanggal</label>
+                    <input type="date" id="savDepositDate" />
+                  </div>
+                </div>
+                <div class="form-error" id="savDepositError"></div>
+                <button type="submit" class="btn-gold">Tabung</button>
+              </form>
+              <p class="sav-hint">Nominal yang kamu tabung otomatis mengurangi Saldo Total.</p>
+            </div>
+
+            <div class="subtabs" style="margin-top: 26px">
+              <button class="subtab-btn active" id="savTabCalendar" onclick="setSavSubView('calendar')">Kalender</button>
+              <button class="subtab-btn" id="savTabMonths" onclick="setSavSubView('months')">Bulan</button>
+              <button class="subtab-btn" id="savTabPerforma" onclick="setSavSubView('performa')">Performa</button>
+            </div>
+
+            <div id="savViewCalendar">
+              <div class="period-nav">
+                <button class="btn-ghost" onclick="savCalPrev()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6" /></svg>
+                </button>
+                <div class="period-title">
+                  <div class="lbl" id="savCalLabel"></div>
+                  <button onclick="savCalToday()">kembali ke bulan ini</button>
+                </div>
+                <button class="btn-ghost" onclick="savCalNext()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6" /></svg>
+                </button>
+              </div>
+              <div class="cal-weekday-row">
+                <div>Sen</div>
+                <div>Sel</div>
+                <div>Rab</div>
+                <div>Kam</div>
+                <div>Jum</div>
+                <div>Sab</div>
+                <div>Min</div>
+              </div>
+              <div class="calendar-grid" id="savCalendarGrid"></div>
+              <div id="savDateDetail" style="margin-top: 20px"></div>
+            </div>
+
+            <div id="savViewMonths" style="display: none">
+              <div class="period-nav">
+                <button class="btn-ghost" onclick="savMonthsPrevYear()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6" /></svg>
+                </button>
+                <div class="period-title">
+                  <div class="lbl" id="savYearLabel"></div>
+                </div>
+                <button class="btn-ghost" onclick="savMonthsNextYear()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6" /></svg>
+                </button>
+              </div>
+              <div class="month-grid" id="savMonthsGrid"></div>
+              <div id="savMonthDetail" style="margin-top: 20px"></div>
+            </div>
+
+            <div id="savViewPerforma" style="display: none"></div>
+          </div>
+        </div>
       </section>
 
       <footer class="site-footer">&copy; <span id="footerYear"></span> Buku Kas. Seluruh hak cipta dilindungi.@AGIISSS._</footer>
     </div>
+
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <div class="bottom-nav-inner">
+        <button class="nav-btn active" id="navBuku" onclick="setTab(lastLogTab)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Buku Kas</span>
+        </button>
+        <button class="nav-btn" id="navAnalisis" onclick="setTab('analisis')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+            <path d="M22 12A10 10 0 0 0 12 2v10z" />
+          </svg>
+          <span>Analisis</span>
+        </button>
+        <button class="nav-btn" id="navHistory" onclick="setTab('history')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <span>History</span>
+        </button>
+        <button class="nav-btn" id="navLainnya" onclick="setTab('lainnya')">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="3" width="8" height="8" rx="1.5" />
+            <rect x="13" y="3" width="8" height="8" rx="1.5" />
+            <rect x="3" y="13" width="8" height="8" rx="1.5" />
+            <rect x="13" y="13" width="8" height="8" rx="1.5" />
+          </svg>
+          <span>Lainnya</span>
+        </button>
+      </div>
+    </nav>
 
     <div class="modal-overlay" id="receiptOverlay" onclick="if (event.target === this) closeReceipt();">
       <div class="receipt-paper">
@@ -293,6 +458,10 @@
           Lihat Cara Pakai
         </button>
         <button type="button" onclick="closeLainnyaNotice()" style="width: 100%; background: none; border: none; color: var(--ink-muted); font-size: 12px; text-decoration: underline; cursor: pointer; padding: 4px">Lanjutkan</button>
+        <label class="notice-check">
+          <input type="checkbox" id="lainnyaNoticeHide" onchange="setLainnyaNoticeHidden(this.checked)" />
+          <span>Jangan tampilkan lagi</span>
+        </label>
       </div>
     </div>
 
@@ -342,7 +511,7 @@
           </button>
         </div>
         <p id="balanceModalDesc" style="font-size: 13px; color: var(--ink-muted); margin: 0 0 16px">
-          Masukkan saldo yang kamu punya di rekening (di luar catatan transaksi). Ini cuma ditambahkan ke Saldo Total, dan tidak akan muncul di catatan Harian/Mingguan/Bulanan.
+          Masukkan saldo jika di rekening ada saldo Aihihi.... Ini cuma ditambahkan ke Saldo Total, dan tidak akan muncul di catatan Harian/Mingguan/Bulanan.
         </p>
         <div class="field">
           <label>Saldo saat ini (Rp)</label>
@@ -399,18 +568,18 @@
             <div class="help-text">Tekan tombol ini di tab manapun (Harian/Mingguan/Bulanan) untuk menambah transaksi baru ke tab tersebut. Pilih Pemasukan atau Pengeluaran, isi kategori, jumlah, tanggal, dan catatan opsional.</div>
           </div>
           <div class="help-item">
-            <div class="help-title">Tab History &mdash; Kalender</div>
+            <div class="help-title">Tab History Kalender</div>
             <div class="help-text">Lihat kalender per bulan. Tanggal dengan titik hijau/merah artinya ada transaksi di hari itu. Klik tanggalnya untuk lihat detail.</div>
           </div>
           <div class="help-item">
-            <div class="help-title">Tab History &mdash; 12 Bulan</div>
+            <div class="help-title">Tab History 12 Bulan</div>
             <div class="help-text">
               Rekap semua bulan dalam satu tahun. Klik satu bulan untuk melihat total, rincian kategori, dan kurva performa keuangan bulan itu. Kurva ini otomatis "reset" tiap ganti bulan, tapi riwayat bulan lama tetap bisa dibuka lagi
               lewat sini.
             </div>
           </div>
           <div class="help-item">
-            <div class="help-title">Tab Lainnya &mdash; Kalkulator</div>
+            <div class="help-title">Kalkulator</div>
             <div class="help-text">
               Ini buat bantu kamu rencanain uang yang baru masuk sebelum dipakai. Caranya: pilih dulu uangnya dari Gaji atau Bisnis, masukin jumlahnya, terus tentuin ini buat sebulan/2 minggu/seminggu. Setelah itu, bagi-bagi uangnya pakai
               persen ke kebutuhan kamu, misalnya Tagihan 30%, Makan 25%, Tabungan 20%, dan seterusnya (udah ada contohnya, tinggal kamu ubah sesuai kebutuhan). Nanti langsung kelihatan berapa Rupiah tiap kebutuhan itu, dan apakah alokasinya
@@ -418,7 +587,16 @@
             </div>
           </div>
           <div class="help-item">
-            <div class="help-title">Edit &amp; hapus transaksi</div>
+            <div class="help-title">Tabungan</div>
+            <div class="help-text">
+              Buat nyimpen uang untuk tujuan tertentu, misalnya beli rumah atau liburan. Klik <strong>Tabungan</strong>, tulis kamu menabung untuk apa (target nominal boleh dikosongin), lalu klik <strong>Buat tabungan</strong>. Setelah itu
+              tabungannya muncul di daftar, klik aja buat masuk ke dalamnya. Di dalam, isi nominal yang mau kamu tabung lalu klik <strong>Tabung</strong>. Nominal itu otomatis <strong>mengurangi Saldo Total</strong>, tapi nggak dihitung
+              sebagai pengeluaran. Kamu bisa lihat riwayat nabungnya di tab <strong>Kalender</strong> dan <strong>Bulan</strong>, dan di tab <strong>Performa</strong> ada grafik tabungan yang makin naik, rata-rata nabung per bulan, bulan
+              terbaik, serta perkiraan kapan target tercapai. Kalau salah input atau tabungannya dihapus, uangnya otomatis balik ke Saldo Total.
+            </div>
+          </div>
+          <div class="help-item">
+            <div class="help-title">Edit hapus transaksi</div>
             <div class="help-text">Di setiap daftar transaksi, ada ikon pensil (ubah) dan tempat sampah (hapus) di sisi kanan tiap baris.</div>
           </div>
         </div>
