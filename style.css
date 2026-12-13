@@ -153,7 +153,7 @@ header {
   --danger: #f0555a;
   --income-bg: rgba(139, 166, 255, 0.13);
   --expense-bg: rgba(223, 229, 243, 0.08);
-  background: linear-gradient(140deg, #16276b 0%, #0c1017 64%);
+  background: linear-gradient(140deg, #262a37 0%, #0c1017 64%);
   border: 1px solid #1e2634;
   border-radius: var(--radius-lg);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
